@@ -14,15 +14,14 @@ vim.pack.add({
   gh('Netherdrake/nvim-grey-minimal'),
   gh('Netherdrake/owl-naysayer.nvim'),
   gh('miikanissi/modus-themes.nvim'),
-  gh('dybdeskarphet/gruvbox-minimal.nvim'),
+  gh('dybdeskarphet/min.nvim'),
   gh('webhooked/kanso.nvim'),
   gh('vague-theme/vague.nvim'),
-  gh('WTFox/luna.nvim'),
   -- funky one
   -- { src = 'https://github.com/Verf/deepwhite.nvim', version = 'dev' },
 
   -- what do I use this for still?
-  gh('nvim-treesitter/nvim-treesitter'),
+  -- gh('nvim-treesitter/nvim-treesitter'),
 
   -- eye candy
   gh('kyazdani42/nvim-web-devicons'),
@@ -59,16 +58,16 @@ vim.pack.add({
   gh('ray-x/lsp_signature.nvim'),
 
   -- SQL
-  gh('tpope/vim-dadbod'),
-  gh('kristijanhusak/vim-dadbod-ui'),
-  gh('kristijanhusak/vim-dadbod-completion'),
+  -- gh('tpope/vim-dadbod'),
+  -- gh('kristijanhusak/vim-dadbod-ui'),
+  -- gh('kristijanhusak/vim-dadbod-completion'),
 
   -- markdown
   gh('preservim/vim-pencil'),
   -- gh('MeanderingProgrammer/render-markdown.nvim'),
 
   -- rust
-  gh('mrcjkb/rustaceanvim'),
+  -- gh('mrcjkb/rustaceanvim'),
 
   -- clojure
   -- have to manually run:
@@ -446,7 +445,6 @@ fu! TDark()
                 \ 'owl-naysayer',
                 \ 'kanso-ink',
                 \ 'vague',
-                \ 'luna',
                 \ ]
 
     set background=dark
@@ -742,19 +740,19 @@ lua <<EOF
     })
 
 -- Treesitter LSP
-require('nvim-treesitter').install { 'odin', 'python' }
+-- require('nvim-treesitter').install { 'odin', 'python' }
 
 
 -- Rust lsp
-vim.g.rustaceanvim = {
-    -- Plugin configuration
-    tools = {},
-    -- LSP configuration
-    server = {
-        on_attach = on_attach
-    },
-    dap = {}
-}
+-- vim.g.rustaceanvim = {
+--     -- Plugin configuration
+--     tools = {},
+--     -- LSP configuration
+--     server = {
+--         on_attach = on_attach
+--     },
+--     dap = {}
+-- }
 
 -- Iron
 
@@ -802,7 +800,7 @@ vim.g.rustaceanvim = {
             mark_visual = "<leader>iic",
             remove_mark = "<leader>id",
             cr = "<leader>i<cr>",
-            interrupt = "<leader>i<leader>",
+            interrupt = "<leader>ik",
             exit = "<leader>iq",
             clear = "<leader>ic",
         },
