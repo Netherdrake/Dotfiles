@@ -707,12 +707,12 @@ lua <<EOF
         }
       }
     })
-    vim.lsp.config('zuban', {on_attach=on_attach})
+    vim.lsp.config('ty', {on_attach=on_attach})
     vim.lsp.config('ols',   {on_attach=on_attach})
     vim.lsp.config('cmake', {on_attach=on_attach})
     vim.lsp.config('clangd',{on_attach=on_attach, cmd = {"clangd", "--header-insertion=never"}})
 
-    vim.lsp.enable('zuban') -- python
+    vim.lsp.enable('ty') -- python
     -- vim.lsp.enable('pylsp') -- python
     vim.lsp.enable('ols')
     vim.lsp.enable('cmake')
