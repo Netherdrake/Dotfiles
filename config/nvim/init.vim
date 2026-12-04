@@ -284,14 +284,6 @@ let g:ycm_key_list_previous_completion = []
 let g:ycm_key_invoke_completion = "<C-j>"
 let g:ycm_collect_identifiers_from_tags_files = 1
 
-" python
-" let g:ycm_path_to_python_interpreter = '/usr/bin/python3'
-
-" clang
-let g:ycm_clangd_uses_ycmd_caching = 0
-let g:ycm_clangd_binary_path = exepath("clangd")
-let g:ycm_clangd_args=['--header-insertion=never']
-
 " odin
 let g:ycm_language_server = [
   \   { 'name': 'odin',
@@ -323,30 +315,12 @@ let g:rustfmt_autosave = 1
 let g:rustfmt_emit_files = 1
 let g:rustfmt_fail_silently = 0
 
-" C++ config
-function! s:CppMan(target)
-    let old_isk = &iskeyword
-    setl iskeyword+=:
-    let str = expand("<cword>")
-    let &l:iskeyword = old_isk
-    if a:target ==# 'term'
-        execute 'split | term cppman ' . str
-    else
-        call jobstart('xdg-open "https://en.cppreference.com/mwiki/index.php?title=Special%3ASearch&search=' . str . '"')
-    endif
-endfunction
-au FileType cpp nnoremap <buffer>K :call <SID>CppMan("term")<CR>
-au FileType cpp nnoremap <leader>o :call <SID>CppMan("browser")<CR>
 au FileType rust nnoremap <leader>o :RustLsp openDocs<CR>
 au FileType rust nnoremap <leader>e :RustLsp explainError current<CR>
 
 " enable type hints
 nnoremap <leader>he :lua vim.lsp.inlay_hint.enable(true)<CR>
 nnoremap <leader>hd :lua vim.lsp.inlay_hint.enable(false)<CR>
-
-" switch between source/header files
-nnoremap <silent> gs :ClangdSwitchSourceHeader<CR>
-
 
 " nvim-gdb
 function! NvimGdbNoTKeymaps()
@@ -532,12 +506,6 @@ augroup highlight_yank
     au TextYankPost * silent! lua vim.highlight.on_yank({higroup="IncSearch", timeout=300})
 augroup END
 
-" better retab
-fu! Retab()
-  :retab
-  :%s/\s\+$//
-endfunction
-
 " show trailing whitespaces
 set list
 set listchars=tab:·\ ,trail:¬,nbsp:.,extends:❯,precedes:❮
@@ -693,30 +661,11 @@ lua <<EOF
     end
 
 -- LSP config
-    -- vim.lsp.config('pylsp', {on_attach=on_attach})
-    vim.lsp.config('pylsp', {on_attach=on_attach,
-      settings = {
-        pylsp = {
-          plugins = {
-            pycodestyle = { enabled = false, },
-            pydocstyle = { enabled = false, },
-            pyflakes = { enabled = false, },
-            pylint = { enabled = false, },
-            mccabe = { enabled = false, }
-          }
-        }
-      }
-    })
     vim.lsp.config('ty', {on_attach=on_attach})
     vim.lsp.config('ols',   {on_attach=on_attach})
-    vim.lsp.config('cmake', {on_attach=on_attach})
-    vim.lsp.config('clangd',{on_attach=on_attach, cmd = {"clangd", "--header-insertion=never"}})
 
     vim.lsp.enable('ty') -- python
-    -- vim.lsp.enable('pylsp') -- python
     vim.lsp.enable('ols')
-    vim.lsp.enable('cmake')
-    vim.lsp.enable('clangd')
 
 -- Disable LSP highlighting
 
@@ -959,14 +908,14 @@ if vim.g.neovide then
     end, {})
     vim.keymap.set("n", "<C-S-n>", ":TermHere<CR>", { desc = "Open Alacritty in CWD" })
 
+    -- Allow clipboard copy paste in neovim
+    -- vim.api.nvim_set_keymap('',  '<C-S-v>', '+p<CR>', { noremap = true, silent = true})
+    -- vim.api.nvim_set_keymap('!', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
+    -- vim.api.nvim_set_keymap('t', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
+    -- vim.api.nvim_set_keymap('v', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
 end
 
 
--- Allow clipboard copy paste in neovim
--- vim.api.nvim_set_keymap('',  '<C-S-v>', '+p<CR>', { noremap = true, silent = true})
--- vim.api.nvim_set_keymap('!', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
--- vim.api.nvim_set_keymap('t', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
--- vim.api.nvim_set_keymap('v', '<C-S-v>', '<C-R>+', { noremap = true, silent = true})
 
 -- chatgpt wrote this, doesnt work well
 vim.api.nvim_create_autocmd("WinEnter", {
