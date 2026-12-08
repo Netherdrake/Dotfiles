@@ -82,6 +82,20 @@ vim.pack.add({
 -- load folder manually
 -- vim.opt.rtp:append("/home/user/Github/vendor/nvim-grey-minimal")
 
+-- delete unused plugins
+vim.api.nvim_create_user_command("PackClean", function()
+  local unused = vim.iter(vim.pack.get())
+    :filter(function(p) return not p.active end)
+    :map(function(p) return p.spec.name end)
+    :totable()
+
+  if #unused > 0 then
+    vim.pack.del(unused)
+  else
+    print("No unused plugins")
+  end
+end, {})
+
 EOF
 
 """"""""""""""""""""""""""""""""
