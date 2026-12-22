@@ -27,10 +27,10 @@ function update-fedora
 end
 
 function update-odin
-    cd ~/Github/Odin
+    cd ~/Github/vendor/Odin
     git pull
     sh build_odin.sh release-native
-    cd ~/Github/ols
+    cd ~/Github/vendor/ols
     git pull
     ./build.sh
 end
@@ -120,5 +120,5 @@ export CARGO="$HOME/.cargo/bin/cargo"
 export PATH="$HOME/zig:$PATH"
 
 # Odin
-export PATH="$HOME/Github/Odin:$PATH"
-export PATH="$HOME/Github/ols:$PATH"
+export PATH="$HOME/Github/vendor/Odin:$PATH"
+export PATH="$HOME/Github/vendor/ols:$PATH"
